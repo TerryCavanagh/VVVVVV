@@ -3548,9 +3548,11 @@ void entityclass::animateentities( int _i )
 
             if (game.deathseq > -1)
             {
-                entities[_i].drawframe=13;
-                if (entities[_i].dir == 1) entities[_i].drawframe = 12;
-                if (game.gravitycontrol == 1) entities[_i].drawframe += 2;
+                entities[_i].drawframe = entities[_i].deathtile;
+                if (entities[_i].dir != 1)
+                    entities[_i].drawframe += 1;
+                if (game.gravitycontrol == 1)
+                    entities[_i].drawframe += 2;
             }
             break;
         case EntityType_MOVING:
@@ -3804,9 +3806,11 @@ void entityclass::animateentities( int _i )
 
             if (game.deathseq > -1)
             {
-                entities[_i].drawframe=13;
-                if (entities[_i].dir == 1) entities[_i].drawframe = 12;
-                if (entities[_i].rule == 7) entities[_i].drawframe += 2;
+                entities[_i].drawframe = entities[_i].deathtile;
+                if (entities[_i].dir != 1)
+                    entities[_i].drawframe += 1;
+                if (entities[_i].rule == 7)
+                    entities[_i].drawframe += 2;
                 //if (game.gravitycontrol == 1) entities[_i].drawframe += 2;
             }
             break;
@@ -3945,11 +3949,11 @@ void entityclass::animatehumanoidcollision(const int i)
     /* deathseq shouldn't matter, but handling it anyway just in case */
     if (game.deathseq > -1)
     {
-        entity->collisiondrawframe = 13;
+        entity->collisiondrawframe = entity->deathtile;
 
-        if (entity->dir == 1)
+        if (entity->dir != 1)
         {
-            entity->collisiondrawframe = 12;
+            entity->collisiondrawframe += 1;
         }
 
         if ((entity->type == EntityType_PLAYER && game.gravitycontrol == 1)
