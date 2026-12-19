@@ -14,6 +14,7 @@ void entclass::clear(void)
     type = EntityType_PLAYER;
     size = 0;
     tile = 0;
+    deathtile = 12;
     rule = 0;
     state = 0;
     statedelay = 0;

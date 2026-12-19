@@ -2736,6 +2736,16 @@ void scriptclass::run(void)
                     }
                 }
             }
+            else if (words[0] == "changedeathtile")
+            {
+                int crewmate = getcrewmanfromname(words[1]);
+                if (crewmate != -1) i = crewmate; // Ensure AEM is kept
+
+                if (INBOUNDS_VEC(i, obj.entities))
+                {
+                    obj.entities[i].deathtile = ss_toi(words[2]);
+                }
+            }
 
             position++;
         }

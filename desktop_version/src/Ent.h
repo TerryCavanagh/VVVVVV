@@ -55,7 +55,7 @@ public:
     //Fundamentals
     bool invis;
     EntityType type;
-    int size, tile, rule;
+    int size, tile, deathtile, rule;
     int state, statedelay;
     int behave, animate;
     float para;
